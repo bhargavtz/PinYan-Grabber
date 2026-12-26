@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https:; base-uri 'none'; form-action 'none'">
+  <title>PinYan Grabber</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="row">
+      <span id="siteBadge" class="badge" hidden></span>
+      <span id="queryName" class="query">No supported page</span>
+      <span id="count" class="count" aria-live="polite" title="Collected items">0</span>
+    </div>
+    <p id="restoreNote" class="muted" hidden></p>
+  </header>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <section id="unsupportedBox" class="box" hidden>
+    <h2>Unsupported page</h2>
+    <p>Open a Pinterest page (search, board or pin) or a Yandex Images results page in the current tab, then reopen this panel.</p>
+  </section>
+
+  <section id="reloadBox" class="box" hidden>
+    <h2>Reload this tab</h2>
+    <p>This tab was open before PinYan Grabber was installed or updated, so its page script is missing.</p>
+    <button id="reloadBtn" type="button">Reload this tab</button>
+  </section>
+
+  <section id="layoutBox" class="box" hidden>
+    <h2>Site layout may have changed</h2>
+    <p>The page has images, but none could be read. Copy the debug info and include it in a bug report.</p>
+    <button id="copyDebugBtn" type="button">Copy debug info</button>
+  </section>
+
+  <section id="controls" class="panel-section" aria-label="Collection" hidden>
+    <div class="field">
+      <label for="limitInput">Limit</label>
+      <input id="limitInput" type="number" min="1" max="5000" value="500">
+    </div>
+    <div class="field">
+      <label for="speedSelect">Scroll speed</label>
+      <select id="speedSelect">
+        <option value="slow">Slow</option>
+        <option value="normal" selected>Normal</option>
+        <option value="fast">Fast</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button id="startBtn" type="button" class="primary">Start</button>
+      <button id="stopBtn" type="button" disabled>Stop</button>
+    </div>
+    <p id="runStatus" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section id="filters" class="panel-section" aria-label="Filters" hidden>
+    <div class="field">
+      <label for="minW">Min width</label>
+      <input id="minW" type="number" min="0" placeholder="px">
+    </div>
+    <div class="field">
+      <label for="minH">Min height</label>
+      <input id="minH" type="number" min="0" placeholder="px">
+    </div>
+    <div class="field">
+      <label for="orient">Orientation</label>
+      <select id="orient">
+        <option value="any">Any</option>
+        <option value="landscape">Landscape</option>
+        <option value="portrait">Portrait</option>
+        <option value="square">Square</option>
+      </select>
+    </div>
+    <div class="field wide">
+      <label for="textFilter">Title contains</label>
+      <input id="textFilter" type="search" placeholder="Text">
+    </div>
+    <p class="muted small">Images with unknown size stay visible and show "size ?" until downloaded.</p>
+  </section>
+
+  <section id="selection" class="panel-section" aria-label="Selection" hidden>
+    <div class="btn-row">
+      <button id="selAll" type="button">All</button>
+      <button id="selNone" type="button">None</button>
+      <button id="selInvert" type="button">Invert</button>
+      <span id="selCount" class="muted" aria-live="polite">0 selected</span>
+    </div>
+    <p class="muted small">Shift-click a checkbox to select a range.</p>
+  </section>
+
+  <section id="actions" class="panel-section" aria-label="Actions" hidden>
+    <div class="btn-row">
+      <button id="downloadBtn" type="button" class="primary">Download ZIP</button>
+      <button id="retryBtn" type="button">Retry failed</button>
+      <button id="csvBtn" type="button">Export CSV</button>
+      <button id="txtBtn" type="button">Export TXT</button>
+      <button id="clearBtn" type="button" class="danger">Clear</button>
+    </div>
+    <p class="muted small">Closing this side panel stops the download.</p>
+  </section>
+
+  <section id="progressBox" class="panel-section" aria-label="Download progress" hidden>
+    <progress id="progressBar" max="1" value="0"></progress>
+    <div class="btn-row">
+      <span id="progressText" aria-live="polite"></span>
+      <button id="cancelBtn" type="button" class="danger">Cancel</button>
+    </div>
+  </section>
+
+  <section id="failuresBox" class="panel-section" aria-label="Failed items" hidden>
+    <h3>Failed</h3>
+    <ul id="failureList" class="failures"></ul>
+  </section>
+
+  <main id="gridWrap" class="grid-wrap">
+    <div id="emptyState" class="empty" hidden>
+      <p id="emptyText">Nothing collected yet. Press Start to scroll the page and collect images.</p>
+    </div>
+    <div id="grid" class="grid" role="list" aria-label="Collected images"></div>
+    <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <script src="../lib/urls.js"></script>
+  <script src="../lib/filenames.js"></script>
+  <script src="../lib/images.js"></script>
+  <script src="../lib/csv.js"></script>
+  <script src="../lib/dedupe.js"></script>
+  <script src="../vendor/jszip.min.js"></script>
+  <script src="grid.js"></script>
+  <script src="downloader.js"></script>
+  <script src="zipper.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

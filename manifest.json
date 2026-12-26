@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "PinYan Grabber",
+  "version": "0.1.0",
+  "description": "Collect images from the Pinterest or Yandex Images page you are viewing and download selected ones as ZIP files.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "PinYan Grabber",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.pinterest.com/*",
+    "*://*.pinimg.com/*",
+    "*://*.yandex.com/*",
+    "*://*.yandex.ru/*",
+    "*://*.yandex.by/*",
+    "*://*.yandex.kz/*",
+    "*://*.yandex.uz/*",
+    "*://*.yandex.com.tr/*",
+    "*://*.ya.ru/*",
+    "*://avatars.mds.yandex.net/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.pinterest.com/*",
+        "*://*.yandex.com/*",
+        "*://*.yandex.ru/*",
+        "*://*.yandex.by/*",
+        "*://*.yandex.kz/*",
+        "*://*.yandex.uz/*",
+        "*://*.yandex.com.tr/*",
+        "*://*.ya.ru/*"
+      ],
+      "js": [
+        "content/namespace.js",
+        "content/config.js",
+        "lib/urls.js",
+        "lib/filenames.js",
+        "content/adapters/pinterest.js",
+        "content/adapters/yandex.js",
+        "content/scroller.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

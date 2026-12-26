@@ -1,0 +1,13 @@
+{
+  "name": "pinyan-grabber",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension (Manifest V3) that collects and downloads images from Pinterest and Yandex Images pages.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
